@@ -110,6 +110,12 @@ function getCyberMonday(year: number): CalendarDate {
 }
 const createDate = calendarDate;
 
+// n-та неділя місяця (month - 0-based, як у calendarDate)
+function getNthSunday(year: number, month: number, n: number): CalendarDate {
+  const first = calendarDate(year, month, 1);
+  return addCalendarDays(first, ((7 - weekday(first)) % 7) + (n - 1) * 7);
+}
+
 // Національні свята України
 function getNationalHolidays(year: number): Holiday[] {
   return [
@@ -155,6 +161,36 @@ function getNationalHolidays(year: number): Holiday[] {
       date: createDate(year, 9, 1),
       type: "national",
     },
+    {
+      name: "День матері",
+      nameEn: "Mother's Day",
+      date: getNthSunday(year, 4, 2),
+      type: "national",
+    },
+    {
+      name: "День батька",
+      nameEn: "Father's Day",
+      date: getNthSunday(year, 5, 3),
+      type: "national",
+    },
+    {
+      name: "День знань",
+      nameEn: "Knowledge Day",
+      date: createDate(year, 8, 1),
+      type: "national",
+    },
+    {
+      name: "День працівників освіти",
+      nameEn: "Teachers' Day",
+      date: getNthSunday(year, 9, 1),
+      type: "national",
+    },
+    {
+      name: "День Збройних Сил України",
+      nameEn: "Armed Forces of Ukraine Day",
+      date: createDate(year, 11, 6),
+      type: "national",
+    },
   ];
 }
 
@@ -166,6 +202,18 @@ function getFixedReligiousHolidays(year: number): Holiday[] {
       name: "Богоявлення (Водохреще)",
       nameEn: "Epiphany (Theophany)",
       date: createDate(year, 0, 6),
+      type: "religious",
+    },
+    {
+      name: "Різдво Христове (за старим стилем)",
+      nameEn: "Christmas (Julian calendar)",
+      date: createDate(year, 0, 7),
+      type: "religious",
+    },
+    {
+      name: "Старий Новий рік (Василя)",
+      nameEn: "Old New Year (Saint Basil's Day)",
+      date: createDate(year, 0, 14),
       type: "religious",
     },
 
@@ -235,6 +283,14 @@ function getFixedReligiousHolidays(year: number): Holiday[] {
       type: "religious",
     },
 
+    // Жовтень
+    {
+      name: "Покрова Пресвятої Богородиці",
+      nameEn: "Protection of the Mother of God (Pokrova)",
+      date: createDate(year, 9, 1),
+      type: "religious",
+    },
+
     // Листопад
     {
       name: "Собор Архистратига Михаїла",
@@ -254,6 +310,12 @@ function getFixedReligiousHolidays(year: number): Holiday[] {
       name: "Святого Миколая",
       nameEn: "Saint Nicholas Day",
       date: createDate(year, 11, 6),
+      type: "religious",
+    },
+    {
+      name: "Святвечір",
+      nameEn: "Christmas Eve",
+      date: createDate(year, 11, 24),
       type: "religious",
     },
     {
@@ -339,6 +401,18 @@ function getInternationalHolidays(year: number): Holiday[] {
       date: createDate(year, 2, 8),
       type: "international",
     },
+    {
+      name: "Міжнародний день захисту дітей",
+      nameEn: "International Children's Day",
+      date: createDate(year, 5, 1),
+      type: "international",
+    },
+    {
+      name: "Хелловін",
+      nameEn: "Halloween",
+      date: createDate(year, 9, 31),
+      type: "international",
+    },
   ];
 }
 
@@ -348,6 +422,12 @@ function getCommercialHolidays(year: number): Holiday[] {
   const cyberMonday = getCyberMonday(year);
 
   return [
+    {
+      name: "Розпродаж 11.11",
+      nameEn: "Singles' Day sale (11.11)",
+      date: createDate(year, 10, 11),
+      type: "commercial",
+    },
     {
       name: "Чорна п'ятниця",
       nameEn: "Black Friday",

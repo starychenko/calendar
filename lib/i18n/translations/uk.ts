@@ -41,8 +41,8 @@ export const uk: TranslationStrings = {
     noUpcoming: "Немає найближчих свят на наступні 60 днів",
     nationalExamples: "День Незалежності, Новий рік",
     religiousExamples: "Великдень, Трійця, Івана Купала, Спас",
-    internationalExamples: "День жінок, День Валентина",
-    commercialExamples: "Чорна п'ятниця, Cyber Monday",
+    internationalExamples: "День жінок, День Валентина, День захисту дітей",
+    commercialExamples: "Розпродаж 11.11, Чорна п'ятниця, Кіберпонеділок",
     lentDescription: "48-денний період підготовки до Великодня",
   },
 
