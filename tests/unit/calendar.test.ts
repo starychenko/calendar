@@ -89,6 +89,34 @@ test("holiday identity and formatting are independent of the machine time zone",
     "Independence Day of Ukraine",
   );
 });
+test("observance-based holidays land on the right Sundays and fixed dates", () => {
+  const find = (year: number, nameEn: string) =>
+    getHolidaysForYear(year).find((h) => h.nameEn === nameEn)!.date;
+  const sundays: [number, string, string][] = [
+    [2026, "Mother's Day", "2026-05-10"],
+    [2027, "Mother's Day", "2027-05-09"],
+    [2026, "Father's Day", "2026-06-21"],
+    [2027, "Father's Day", "2027-06-20"],
+    [2026, "Teachers' Day", "2026-10-04"],
+    [2027, "Teachers' Day", "2027-10-03"],
+  ];
+  for (const [year, nameEn, date] of sundays) expect(find(year, nameEn)).toBe(date);
+  for (let year = 1900; year <= 2100; year++)
+    for (const nameEn of ["Mother's Day", "Father's Day", "Teachers' Day"])
+      expect(weekday(find(year, nameEn))).toBe(0);
+  const fixed: [string, string][] = [
+    ["Christmas (Julian calendar)", "2026-01-07"],
+    ["Old New Year (Saint Basil's Day)", "2026-01-14"],
+    ["International Children's Day", "2026-06-01"],
+    ["Knowledge Day", "2026-09-01"],
+    ["Protection of the Mother of God (Pokrova)", "2026-10-01"],
+    ["Halloween", "2026-10-31"],
+    ["Singles' Day sale (11.11)", "2026-11-11"],
+    ["Armed Forces of Ukraine Day", "2026-12-06"],
+    ["Christmas Eve", "2026-12-24"],
+  ];
+  for (const [nameEn, date] of fixed) expect(find(2026, nameEn)).toBe(date);
+});
 test("long upcoming ranges keep separate Lent periods and include intervening years", () => {
   const groups = getUpcomingHolidays(800, calendarDate(2025, 0, 1));
   const lent = groups.filter((h) => h.isPeriod);

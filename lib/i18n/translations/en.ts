@@ -41,8 +41,8 @@ export const en: TranslationStrings = {
     noUpcoming: "No upcoming holidays in the next 60 days",
     nationalExamples: "Independence Day, New Year",
     religiousExamples: "Easter, Pentecost, Ivan Kupala, Saviour",
-    internationalExamples: "Women's Day, Valentine's Day",
-    commercialExamples: "Black Friday, Cyber Monday",
+    internationalExamples: "Women's Day, Valentine's Day, Children's Day",
+    commercialExamples: "11.11 sale, Black Friday, Cyber Monday",
     lentDescription: "48-day preparation period before Easter",
   },
 
