@@ -302,9 +302,13 @@ function HolidayPanelContent({
         </div>
       )}
 
+      {/* Scrollable list must be keyboard-reachable (axe: scrollable-region-focusable) */}
       <div
+        role="region"
+        aria-label={t.holidays.currentAndUpcoming}
+        tabIndex={0}
         className={cn(
-          "flex-1 overflow-y-auto px-6 space-y-6",
+          "flex-1 overflow-y-auto px-6 space-y-6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           isDesktop ? "py-6" : "py-4",
         )}
       >
